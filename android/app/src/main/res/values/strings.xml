@@ -2,5 +2,6 @@
 <resources>
     <string name="app_name">Time Around the World</string>
     <string name="widget_desc">השעה עכשיו בערים שבחרת</string>
+    <string name="widget_now">● עכשיו</string>
     <string name="widget_empty">פתח את האפליקציה כדי לבחור ערים</string>
 </resources>

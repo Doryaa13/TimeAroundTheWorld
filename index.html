@@ -827,7 +827,7 @@ function syncWidget() {
   if (!window.AndroidWidget) return;
   const sorted = [...saved].sort((a, b) => (a === starred ? -1 : b === starred ? 1 : 0));
   const cities = sorted.map(id => DB.find(c => c.id === id)).filter(Boolean)
-    .map(c => ({ id: c.id, flag: c.flag, name: c.he, tz: c.tz }));
+    .map(c => ({ id: c.id, flag: c.flag, name: c.he, country: c.country, tz: c.tz, starred: c.id === starred }));
   window.AndroidWidget.setCities(JSON.stringify(cities));
 }
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- White card, like the calculator (.popup) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#E6162040" />
-    <corners android:radius="20dp" />
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="24dp" />
 </shape>

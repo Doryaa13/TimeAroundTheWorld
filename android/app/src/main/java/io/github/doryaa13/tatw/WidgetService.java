@@ -27,8 +27,11 @@ public class WidgetService extends RemoteViewsService {
     }
 
     static final class City {
-        final String flag, name, tz;
-        City(String flag, String name, String tz) { this.flag = flag; this.name = name; this.tz = tz; }
+        final String flag, name, country, tz;
+        final boolean starred;
+        City(String flag, String name, String country, String tz, boolean starred) {
+            this.flag = flag; this.name = name; this.country = country; this.tz = tz; this.starred = starred;
+        }
     }
 
     static List<City> loadCities(Context ctx) {
@@ -40,7 +43,8 @@ public class WidgetService extends RemoteViewsService {
                 JSONObject o = arr.getJSONObject(i);
                 String tz = o.getString("tz");
                 ZoneId.of(tz); // skip anything Android doesn't know
-                list.add(new City(o.optString("flag"), o.optString("name"), tz));
+                list.add(new City(o.optString("flag"), o.optString("name"), o.optString("country"),
+                        tz, o.optBoolean("starred")));
             }
         } catch (JSONException | RuntimeException ignored) { }
         return list;
@@ -82,7 +86,11 @@ public class WidgetService extends RemoteViewsService {
             City c = cities.get(position);
             RemoteViews row = new RemoteViews(ctx.getPackageName(), R.layout.widget_row);
             row.setTextViewText(R.id.flag, c.flag);
-            row.setTextViewText(R.id.name, c.name);
+            row.setTextViewText(R.id.name, c.starred ? c.name + " ⭐" : c.name);
+            // Like the calculator: show the country under the city, unless it's the same word
+            boolean showCountry = !c.country.isEmpty() && !c.country.equals(c.name);
+            row.setTextViewText(R.id.country, showCountry ? c.country : "");
+            row.setViewVisibility(R.id.country, showCountry ? android.view.View.VISIBLE : android.view.View.GONE);
             row.setTextViewText(R.id.offset, offsetLabel(c.tz));
             row.setString(R.id.time, "setTimeZone", c.tz);
             row.setString(R.id.day, "setTimeZone", c.tz);
