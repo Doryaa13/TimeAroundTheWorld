@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Around the World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+<div class="popup">
+  <div class="header">
+    <span class="header-icon">🌍</span>
+    <div class="header-text">
+      <div class="header-title">Time Around the World</div>
+      <div class="header-hint" id="headerHint">לחץ על שעה כדי לשנות ייחוס</div>
+    </div>
+    <button class="now-btn live" id="nowBtn">עכשיו</button>
+  </div>
+
+  <div class="cities-section">
+    <div class="cities-scroll" id="citiesScroll"></div>
+  </div>
+
+  <div class="footer">
+    <button class="add-btn" id="addBtn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      הוסף עיר / מדינה
+    </button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" type="text"
+               placeholder="חפש עיר או מדינה... (עברית / English)"
+               autocomplete="off" />
+      </div>
+      <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+    <div class="results-list" id="resultsList"></div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

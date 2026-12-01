@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Icons — Time Around the World</title>
+  <style>
+    body { font-family: sans-serif; padding: 30px; background: #1a1a2e; color: #fff; }
+    h2 { margin-bottom: 8px; }
+    p  { color: #aaa; margin-bottom: 20px; }
+    .previews { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+    .preview-item { text-align: center; }
+    .preview-item span { display: block; margin-top: 8px; font-size: 12px; color: #aaa; }
+    button {
+      margin-top: 24px; padding: 12px 24px;
+      background: #7c3aed; color: #fff; border: none;
+      border-radius: 10px; font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: #6d28d9; }
+  </style>
+</head>
+<body>
+  <h2>🌍 Icon Generator — Time Around the World</h2>
+  <p>לחץ "הורד אייקונים" — הם יישמרו בתיקיית ההורדות. העתק אותם לתיקיית <code>icons/</code>.</p>
+  <div class="previews" id="previews"></div>
+  <button onclick="downloadAll()">⬇ הורד אייקונים (16, 32, 48, 128px)</button>
+
+  <script>
+    function drawIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width  = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s   = size;
+
+      // Rounded rect background
+      const r = s * 0.18;
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(s - r, 0);
+      ctx.arcTo(s, 0, s, r, r);
+      ctx.lineTo(s, s - r);
+      ctx.arcTo(s, s, s - r, s, r);
+      ctx.lineTo(r, s);
+      ctx.arcTo(0, s, 0, s - r, r);
+      ctx.lineTo(0, r);
+      ctx.arcTo(0, 0, r, 0, r);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, 0, s, s);
+      grad.addColorStop(0, '#5b21b6');
+      grad.addColorStop(1, '#7c3aed');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Globe
+      const cx = s / 2, cy = s * 0.48, gr = s * 0.32;
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth   = Math.max(1, s * 0.07);
+      ctx.lineCap     = 'round';
+
+      // Outer circle
+      ctx.beginPath();
+      ctx.arc(cx, cy, gr, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Vertical meridian ellipse
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, gr * 0.48, gr, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Equator
+      ctx.beginPath();
+      ctx.moveTo(cx - gr, cy);
+      ctx.lineTo(cx + gr, cy);
+      ctx.stroke();
+
+      return canvas;
+    }
+
+    // Preview
+    const sizes = [16, 32, 48, 128];
+    sizes.forEach(size => {
+      const canvas = drawIcon(size);
+      canvas.style.border = '1px solid #333';
+      const wrap = document.createElement('div');
+      wrap.className = 'preview-item';
+      wrap.appendChild(canvas);
+      const label = document.createElement('span');
+      label.textContent = `${size}×${size}`;
+      wrap.appendChild(label);
+      document.getElementById('previews').appendChild(wrap);
+    });
+
+    function downloadAll() {
+      sizes.forEach((size, i) => {
+        setTimeout(() => {
+          const canvas = drawIcon(size);
+          const a = document.createElement('a');
+          a.download = `icon${size}.png`;
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        }, i * 400);
+      });
+    }
+  </script>
+</body>
+</html>

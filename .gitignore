@@ -1,0 +1,16 @@
+# Windows leftovers
+*:Zone.Identifier
+C:/
+.vscode/
+
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/
+
+# Never commit signing keys
+*.p12
+*.jks
+*.keystore

@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The CI passes -PversionCode=<run number> so every build is a higher version (required for updates)
+def vc = (project.findProperty('versionCode') ?: '1') as Integer
+
+android {
+    namespace 'io.github.doryaa13.tatw'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.doryaa13.tatw'
+        minSdk 26
+        targetSdk 34
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+
+    signingConfigs {
+        release {
+            // Provided by the GitHub Actions workflow from repository secrets
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storeType 'pkcs12'
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
